@@ -1,6 +1,3 @@
-
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -123,22 +120,12 @@
                     <i class="fa fa-bed"></i> Chambres
                 </a>
             </li>
-             @php use App\Models\Bookingsalle; @endphp
-            <li class="nav-item {{ Request::segment(1) == 'view_bookingsalle' ? 'active' : '' }}">
-                <a href="{{ url('view_bookingsalle') }}" class="nav-link">
-                    <i class="fa fa-building"></i> Salle <span class="badge badge-danger">{{ Bookingsalle::where('statut', 'En attente')->count() }}</span>
-
-                </a>
-            </li>
         
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="fa fa-cog"></i> Paramètre
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    <li>
-                        <a class="dropdown-item" href="{{ route('view_salle') }}"><i class="fa fa-sliders-h"></i> Paramètres de la salle</a>
-                    </li>
                     <li>
                         <a class="dropdown-item" href="{{ route('view_user') }}"><i class="fa fa-users"></i> Utilisateurs</a>
                     </li>

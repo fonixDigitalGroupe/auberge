@@ -3,8 +3,28 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HomeController;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
-Route::get('/',[AdminController::class,'home']);
+Route::redirect('/', '/login');
+
+// Temporary route to provision an admin user (remove after use)
+Route::get('/setup-admin', function () {
+    $email = 'admin@hotel.local';
+    $user = User::where('email', $email)->first();
+    if (!$user) {
+        $user = User::create([
+            'name' => 'Administrator',
+            'email' => $email,
+            'phone' => '0000000000',
+            'usertype' => 'admin',
+            'password' => Hash::make('Admin@12345'), // default password
+        ]);
+        return 'Admin created. Email: '.$email.' | Password: Admin@12345';
+    }
+    return 'Admin already exists. Email: '.$email;
+});
+
 Route::get('/home',[AdminController::class,'index'])->name('home');
 Route::get('/create_room',[AdminController::class,'create_room']);
 Route::get('/room_update/{id}', [AdminController::class, 'room_update']);
@@ -26,31 +46,7 @@ Route::post('/add_booking/{id}', [HomeController::class, 'add_booking']);
 Route::get('/view_message', [HomeController::class, 'view_message']);
 Route::get('/generate_pdf', [HomeController::class, 'generatePdf'])->name('generate_pdf');
 Route::get('/generate_pdf1', [HomeController::class, 'generatePdf1'])->name('generate_pdf1');
-Route::get('/view_salle', [AdminController::class, 'view_salle'])->name('view_salle');
-Route::post('/add_salle', [AdminController::class, 'add_salle']);
-Route::get('/create_salle',[AdminController::class,'create_salle']);
-Route::get('/salle_delete/{id}', [AdminController::class, 'salle_delete']);
-Route::post('/salle_edit/{id}', [AdminController::class, 'salle_edit']);
-Route::get('/salle_update/{id}', [AdminController::class, 'salle_update']);
-Route::post('/search-salle', [AdminController::class, 'searchSalle']);
-Route::get('/view_bookingsalle', [AdminController::class, 'view_bookingsalle']);
-
-Route::post('/add_bookingsalle/{id}', [HomeController::class, 'add_bookingsalle']);
-
-Route::get('/bookingsalle_detail/{id}', [AdminController::class, 'bookingsalle_detail'])->name('bookingsalle_detail');
-Route::get('/bookingsalle_delete/{id}', [AdminController::class, 'bookingsalle_delete']);
-Route::get('/bookingsalle_update/{id}', [AdminController::class, 'bookingsalle_update'])->name('bookingsalle_update');
-Route::post('/bookingsalle_edit/{id}', [AdminController::class, 'bookingsalle_edit']);
-Route::get('/reject_bookingsalle/{id}', [AdminController::class, 'reject_bookingsalle']);
-Route::get('/facture/{id}', [HomeController::class, 'facture'])->name('facture');
-Route::get('/filter_bookingsalle', [AdminController::class, 'filter_bookingsalle']);
-Route::get('/generatepdf_salleAttente', [HomeController::class, 'generatepdf_salleAttente'])->name('generatepdf_salleAttente');
-
 Route::get('/checkAvailability', [AdminController::class, 'checkAvailability']);
-Route::get('/sallereservation', [AdminController::class, 'sallereservation']);
-Route::post('/add_bookingsalleuser', [HomeController::class, 'add_bookingsalleuser']);
-
-Route::get('/generatePdf_bookingsalle', [HomeController::class, 'generatePdf_bookingsalle'])->name('generatePdf_bookingsalle');
 Route::get('/view_user', [AdminController::class, 'view_user'])->name('view_user');
 Route::get('/create_user',[AdminController::class,'create_user']);
 Route::post('/add_user', [AdminController::class, 'add_user'])->name('add_user');
